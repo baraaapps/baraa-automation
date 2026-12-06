@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Run extends Model
 {
+    /** Set by WorkflowEngine when a webhook_response node runs (not persisted). */
+    public ?string $webhookResponse = null;
+
     protected $fillable = [
         'workflow_id', 'version', 'trigger_type', 'status',
         'started_at', 'finished_at', 'duration_ms', 'payload', 'error',
