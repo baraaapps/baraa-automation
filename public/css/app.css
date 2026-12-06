@@ -200,7 +200,19 @@ table.table tr:hover td { background: #f8fafc; }
 .demo-logins code { direction: ltr; unicode-bidi: embed; }
 
 @media (max-width: 768px) {
-    .sidebar { width: 210px; }
-    .content { padding: 18px; }
-    .topbar { padding: 12px 16px; }
+    /* Stack the shell: sidebar becomes a compact horizontal top nav. */
+    .app-shell { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; }
+    .brand { padding: 14px 16px; }
+    .sidebar nav { flex-direction: row; overflow-x: auto; padding: 8px 10px; }
+    .sidebar nav .nav-link { white-space: nowrap; }
+    .nav-label, .sidebar-user { display: none; }
+    .content { padding: 16px; }
+    .topbar { padding: 12px 16px; flex-wrap: wrap; }
+    /* Any multi-column grid (incl. inline grid-template-columns) → 1 column. */
+    .grid { grid-template-columns: 1fr !important; }
+    /* Wide tables scroll inside their card instead of widening the page. */
+    .card { overflow-x: auto; }
+    table.table { font-size: 13px; }
+    table.table th, table.table td { padding: 9px 7px; }
 }
