@@ -60,6 +60,14 @@ php vendor/bin/phpunit
 
 `users` · `roles` · `workflows` · `workflow_versions` · `triggers` · `runs` · `run_steps` · `templates` · `api_tokens` · `notifications` · `demo_orders` · `demo_customers` · `settings`
 
+## الأداء — مثال تخزين مؤقت
+
+الإعدادات كلها تُقرأ مرة واحدة وتُحفظ في الكاش
+(`Setting::allCached`)، وأي حفظ أو حذف يلغيه فورًا فلا تُقرأ
+قيمة قديمة. انسخ النمط نفسه لأي بيانات تتغير نادرًا وتُطلب كثيرًا.
+
+الأسرار لا تدخل الكاش أبدًا وتُقرأ من قاعدة البيانات مباشرة.
+
 ## الرخصة | License
 
 MIT — Copyright (c) 2026 Baraa (baraaapps). See [LICENSE](LICENSE).
